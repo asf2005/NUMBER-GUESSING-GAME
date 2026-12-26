@@ -1,29 +1,40 @@
-def guess():
-    import random
-    guess_number = random.randint(1,101)
-    chances = 1
+import random
+
+def str_game():
+    # The game starts here.
+    target = random.randint(1, 101)
+    max_attempt = 7
+
     print("Welcome to Number Guessing Game!\n\nI have selected a number between 1 and 100.\nYou have 7 attempts to guess it.")
-    while chances <= 7:
+    
+    for attempt in range(1, max_attempt+1):
         try:
-            user_number = int(input(f"Attemp {chances}/7 - Enter your guess: "))
-            if 101> user_number > 0:
-                if guess_number == user_number:
-                    print(f":) YOU GUESSED THE CORRECT NUMBER!\nYOU GUESSED IT IN {chances} ATTEMPT(S)")
-                    break
-                
-                elif guess_number > user_number and chances < 7:
-                    print(">>> Too low, try a higher number.")
-                    
-                elif guess_number < user_number and chances < 7:
-                    print(">>> Too high, try a lower number.")
-        
-                chances += 1
-            else:
-                print("Please enter a number between 1 and 100.")
+            # Handles the usre's input.
+            user_input = int(input(f"Attemp {attempt}/7 - Enter your guess: "))
+            win = compares_input(target, user_input)
+            if win:
+                # Success
+                print(f":) YOU GUESSED THE CORRECT NUMBER!\nYOU GUESSED IT IN {attempt} ATTEMPT(S)")
+                return 
+            
         except ValueError:
             print("Plaese enter an integer!")
-            
-        if chances > 7:
-            print(f":( Sorry, you lost. The number was {guess_number}")
+    # The loop ends without success.
+    print(f":( Sorry, you lost. The number was {target}")
     
+    
+def compares_input(target: int, user_input: int):
+    # The logic of comparison happens here.
+    if user_input == target:
+        # Guess is right.
+        return True
+    
+    elif user_input < target:
+        print(">>> Too low, try a higher number.")
         
+    elif user_input > target:
+        print(">>> Too high, try a lower number.")
+    
+    return 
+
+

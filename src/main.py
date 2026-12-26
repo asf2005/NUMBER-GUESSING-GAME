@@ -1,7 +1,7 @@
-from game import guess
+from game import str_game
 
 def main():
-    guess()
+    str_game()
         
 if __name__ == "__main__":
     main()
