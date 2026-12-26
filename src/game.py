@@ -1,3 +1,12 @@
+"""
+This is a number-guessing game, which player enters a 
+number to find the correct one.
+
+File Name: game.py
+Author: Ali Sajjad
+"""
+
+
 import random
 
 def str_game():
